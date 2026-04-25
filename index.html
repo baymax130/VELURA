@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Velura — Natural Hair Conditioner</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F8F3ED;
+    --blush: #E8CFC2;
+    --rose: #C97B63;
+    --deep: #3B2A25;
+    --moss: #6B7B5E;
+    --ivory: #FBF8F5;
+    --text: #2E2018;
+    --muted: #9B8878;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--ivory);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ---- NAV ---- */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    padding: 1.2rem 4rem;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(251,248,245,0.88);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(201,123,99,0.15);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; font-weight: 300; letter-spacing: 0.2em;
+    color: var(--deep);
+  }
+
+  .nav-links { display: flex; gap: 2.4rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.82rem; letter-spacing: 0.12em; text-transform: uppercase;
+    text-decoration: none; color: var(--muted); transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--rose); }
+
+  /* ---- HERO ---- */
+  #hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+  }
+
+  .hero-left {
+    background: var(--deep);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 6rem 5rem;
+    position: relative; overflow: hidden;
+  }
+
+  .hero-left::before {
+    content: '';
+    position: absolute; top: -120px; left: -120px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(201,123,99,0.25) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .hero-left::after {
+    content: '';
+    position: absolute; bottom: -80px; right: -80px;
+    width: 280px; height: 280px;
+    background: radial-gradient(circle, rgba(107,123,94,0.2) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .hero-tag {
+    font-size: 0.75rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--rose); margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+
+  .hero-tag::before {
+    content: ''; display: block;
+    width: 40px; height: 1px; background: var(--rose);
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4.8rem; font-weight: 300; line-height: 1.05;
+    color: var(--cream);
+    margin-bottom: 1.8rem;
+  }
+
+  .hero-title em { font-style: italic; color: var(--blush); }
+
+  .hero-desc {
+    font-size: 0.95rem; line-height: 1.85;
+    color: rgba(248,243,237,0.65);
+    max-width: 380px; margin-bottom: 3rem;
+  }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 0.8rem;
+    background: var(--rose); color: white;
+    padding: 1rem 2.4rem;
+    font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: all 0.3s; width: fit-content;
+  }
+
+  .btn-primary:hover { background: var(--deep); border: 2px solid var(--rose); transform: translateY(-2px); }
+
+  .hero-right {
+    background: var(--cream);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+
+  .hero-product-visual {
+    position: relative; z-index: 2;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* SVG bottle illustration */
+  .bottle-wrap { animation: float 5s ease-in-out infinite; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-18px); }
+  }
+
+  .hero-circle {
+    position: absolute;
+    width: 380px; height: 380px; border-radius: 50%;
+    background: radial-gradient(circle, var(--blush) 0%, rgba(232,207,194,0) 70%);
+  }
+
+  /* ---- SECTION COMMONS ---- */
+  section { padding: 7rem 10vw; }
+
+  .section-label {
+    font-size: 0.72rem; letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--rose); margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem; font-weight: 300; line-height: 1.2;
+    color: var(--deep); margin-bottom: 1.5rem;
+  }
+
+  /* ---- INTRO STRIP ---- */
+  #intro-strip {
+    background: var(--deep);
+    padding: 3.5rem 10vw;
+    display: grid; grid-template-columns: repeat(3,1fr);
+    gap: 3rem;
+  }
+
+  .strip-item {
+    display: flex; flex-direction: column; gap: 0.4rem;
+    border-left: 1px solid rgba(201,123,99,0.3);
+    padding-left: 2rem;
+  }
+
+  .strip-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem; color: var(--rose); font-weight: 300;
+  }
+
+  .strip-label { font-size: 0.8rem; letter-spacing: 0.12em; color: var(--cream); }
+
+  /* ---- INGREDIENTS ---- */
+  #ingredients { background: var(--ivory); }
+
+  .ingredients-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2px; margin-top: 4rem;
+  }
+
+  .ingredient-card {
+    background: var(--cream);
+    padding: 2.5rem 2rem;
+    position: relative; overflow: hidden;
+    transition: all 0.4s;
+    cursor: default;
+  }
+
+  .ingredient-card:hover { background: var(--deep); }
+  .ingredient-card:hover .ing-name { color: var(--blush); }
+  .ingredient-card:hover .ing-desc { color: rgba(248,243,237,0.7); }
+  .ingredient-card:hover .ing-icon { opacity: 0.2; }
+
+  .ing-icon {
+    font-size: 2.4rem; margin-bottom: 1rem;
+    transition: opacity 0.4s;
+  }
+
+  .ing-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; font-weight: 600; color: var(--deep);
+    margin-bottom: 0.5rem; transition: color 0.4s;
+  }
+
+  .ing-desc {
+    font-size: 0.83rem; line-height: 1.7; color: var(--muted);
+    transition: color 0.4s;
+  }
+
+  /* ---- PROCESS ---- */
+  #process {
+    background: var(--deep);
+  }
+
+  #process .section-title { color: var(--cream); }
+
+  .process-steps {
+    display: grid; grid-template-columns: repeat(4,1fr);
+    gap: 0; margin-top: 4rem; position: relative;
+  }
+
+  .process-steps::after {
+    content: '';
+    position: absolute; top: 2.5rem; left: 5%;
+    width: 90%; height: 1px;
+    background: linear-gradient(to right, var(--rose), rgba(201,123,99,0.1));
+  }
+
+  .step {
+    padding: 1.5rem;
+    position: relative; z-index: 2;
+  }
+
+  .step-num {
+    width: 50px; height: 50px; border-radius: 50%;
+    background: var(--rose); color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif; font-size: 1.4rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .step-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; color: var(--cream); margin-bottom: 0.6rem;
+  }
+
+  .step-desc { font-size: 0.82rem; line-height: 1.75; color: var(--muted); }
+
+  /* ---- BENEFITS ---- */
+  #benefits {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 0; padding: 0;
+  }
+
+  .benefits-visual {
+    background: var(--blush);
+    min-height: 600px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+
+  .benefits-visual svg { position: relative; z-index: 2; }
+
+  .bv-circle {
+    position: absolute; border-radius: 50%;
+    border: 1px solid rgba(59,42,37,0.1);
+  }
+
+  .benefits-content {
+    background: var(--ivory);
+    padding: 7rem 5rem;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+
+  .benefit-list { margin-top: 3rem; display: flex; flex-direction: column; gap: 1.8rem; }
+
+  .benefit-item {
+    display: flex; gap: 1.5rem; align-items: flex-start;
+    padding-bottom: 1.8rem;
+    border-bottom: 1px solid rgba(201,123,99,0.15);
+  }
+
+  .benefit-item:last-child { border-bottom: none; }
+
+  .benefit-icon {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--rose); color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0; margin-top: 2px;
+  }
+
+  .benefit-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; color: var(--deep); margin-bottom: 0.3rem;
+  }
+
+  .benefit-desc { font-size: 0.83rem; line-height: 1.7; color: var(--muted); }
+
+  /* ---- SAFETY ---- */
+  #safety { background: var(--cream); }
+
+  .safety-grid {
+    display: grid; grid-template-columns: repeat(3,1fr);
+    gap: 2rem; margin-top: 4rem;
+  }
+
+  .safety-card {
+    padding: 2rem; background: var(--ivory);
+    border: 1px solid rgba(201,123,99,0.2);
+    transition: transform 0.3s, border-color 0.3s;
+  }
+
+  .safety-card:hover { transform: translateY(-6px); border-color: var(--rose); }
+
+  .safety-icon { font-size: 2rem; margin-bottom: 1rem; }
+  .safety-title {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.2rem;
+    color: var(--deep); margin-bottom: 0.5rem;
+  }
+  .safety-text { font-size: 0.83rem; line-height: 1.75; color: var(--muted); }
+
+  /* ---- STORAGE ---- */
+  #storage { background: var(--ivory); text-align: center; }
+
+  .storage-cards {
+    display: flex; justify-content: center; gap: 3rem;
+    margin-top: 4rem; flex-wrap: wrap;
+  }
+
+  .storage-card {
+    width: 220px; padding: 2.5rem 2rem; text-align: center;
+    border: 1px solid rgba(201,123,99,0.2);
+    background: var(--cream);
+    transition: all 0.3s;
+  }
+
+  .storage-card:hover { background: var(--deep); }
+  .storage-card:hover .sc-label { color: var(--blush); }
+  .storage-card:hover .sc-text { color: rgba(248,243,237,0.7); }
+
+  .sc-icon { font-size: 2.6rem; margin-bottom: 1rem; }
+  .sc-label {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.1rem;
+    color: var(--deep); margin-bottom: 0.5rem; transition: color 0.3s;
+  }
+  .sc-text { font-size: 0.8rem; line-height: 1.65; color: var(--muted); transition: color 0.3s; }
+
+  .shelf-life-badge {
+    display: inline-flex; flex-direction: column; align-items: center;
+    background: var(--rose); color: white; padding: 2rem 3rem;
+    margin-top: 3rem;
+  }
+
+  .slf-num {
+    font-family: 'Cormorant Garamond', serif; font-size: 3.5rem;
+    font-weight: 300; line-height: 1;
+  }
+
+  .slf-label { font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; opacity: 0.85; }
+
+  /* ---- CONCLUSION ---- */
+  #conclusion {
+    background: var(--deep);
+    text-align: center; padding: 8rem 15vw;
+  }
+
+  #conclusion .section-title { color: var(--cream); margin-bottom: 1.5rem; }
+
+  #conclusion p { font-size: 1rem; line-height: 1.9; color: rgba(248,243,237,0.65); max-width: 700px; margin: 0 auto 3rem; }
+
+  /* ---- TEAM ---- */
+  #team { background: var(--cream); text-align: center; }
+
+  .team-grid {
+    display: flex; justify-content: center; gap: 2.5rem;
+    margin-top: 4rem; flex-wrap: wrap;
+  }
+
+  .team-card {
+    width: 220px; padding: 2.5rem 1.5rem;
+    background: var(--ivory);
+    border: 1px solid rgba(201,123,99,0.15);
+    display: flex; flex-direction: column; align-items: center; gap: 0.8rem;
+  }
+
+  .team-avatar {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: var(--rose);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; color: white; font-weight: 300;
+  }
+
+  .team-name {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; color: var(--deep);
+  }
+  .team-id { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.1em; }
+
+  /* ---- FOOTER ---- */
+  footer {
+    background: var(--text);
+    padding: 3rem 10vw;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1.5rem;
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; color: var(--cream); letter-spacing: 0.2em;
+  }
+
+  .footer-guide { font-size: 0.8rem; color: var(--muted); }
+  .footer-guide strong { color: var(--blush); }
+
+  /* ---- ORDER ---- */
+  #order { background: var(--cream); }
+
+  .order-wrap {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: start; margin-top: 4rem;
+  }
+
+  .order-product {
+    background: var(--deep);
+    padding: 3rem 2.5rem;
+    display: flex; flex-direction: column; align-items: center;
+    text-align: center; gap: 1.2rem;
+  }
+
+  .order-bottle { animation: float 5s ease-in-out infinite; }
+
+  .order-product-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; color: var(--cream); font-weight: 300;
+  }
+
+  .order-product-sub { font-size: 0.8rem; color: var(--muted); letter-spacing: 0.15em; text-transform: uppercase; }
+
+  .order-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem; color: var(--rose); font-weight: 300;
+  }
+
+  .order-tags { display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: center; margin-top: 0.5rem; }
+
+  .order-tag {
+    font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+    background: rgba(201,123,99,0.15); color: var(--blush);
+    padding: 0.3rem 0.8rem;
+  }
+
+  .order-form { display: flex; flex-direction: column; gap: 1.4rem; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+
+  .form-group label {
+    font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted);
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    padding: 0.85rem 1rem;
+    border: 1px solid rgba(201,123,99,0.25);
+    background: var(--ivory); color: var(--text);
+    font-family: 'DM Sans', sans-serif; font-size: 0.88rem;
+    outline: none; transition: border-color 0.3s; width: 100%;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--rose); }
+
+  .form-group textarea { resize: vertical; min-height: 90px; }
+
+  .qty-row { display: flex; align-items: center; gap: 1rem; }
+
+  .qty-btn {
+    width: 36px; height: 36px; border: 1px solid var(--rose);
+    background: transparent; color: var(--rose); font-size: 1.2rem;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s; flex-shrink: 0;
+  }
+
+  .qty-btn:hover { background: var(--rose); color: white; }
+
+  .qty-display {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.6rem;
+    color: var(--deep); min-width: 40px; text-align: center;
+  }
+
+  .order-total {
+    background: var(--ivory); padding: 1.2rem 1.4rem;
+    border: 1px solid rgba(201,123,99,0.2);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+
+  .total-label { font-size: 0.82rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+
+  .total-amount {
+    font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--deep);
+  }
+
+  .btn-order {
+    background: var(--rose); color: white; border: none;
+    padding: 1.1rem 2rem; font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem; letter-spacing: 0.15em; text-transform: uppercase;
+    cursor: pointer; transition: all 0.3s; width: 100%;
+  }
+
+  .btn-order:hover { background: var(--deep); }
+
+  .order-success {
+    display: none; flex-direction: column; align-items: center;
+    text-align: center; gap: 1.2rem; padding: 3rem 1rem;
+  }
+
+  .success-icon {
+    width: 70px; height: 70px; border-radius: 50%;
+    background: var(--moss); color: white;
+    display: flex; align-items: center; justify-content: center; font-size: 2rem;
+  }
+
+  .success-title {
+    font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--deep);
+  }
+
+  .success-text { font-size: 0.88rem; color: var(--muted); line-height: 1.8; max-width: 340px; }
+
+  .btn-back {
+    background: transparent; border: 1px solid var(--rose); color: var(--rose);
+    padding: 0.75rem 2rem; font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase;
+    cursor: pointer; transition: all 0.3s; margin-top: 0.5rem;
+  }
+
+  .btn-back:hover { background: var(--rose); color: white; }
+
+  @media(max-width:900px) {
+    .order-wrap { grid-template-columns: 1fr; gap: 2.5rem; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+
+  /* ---- SCROLL REVEAL ---- */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s, transform 0.8s; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ---- RESPONSIVE ---- */
+  @media(max-width: 900px) {
+    nav { padding: 1rem 2rem; }
+    .nav-links { display: none; }
+    #hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 4rem 2rem; }
+    .hero-title { font-size: 3rem; }
+    #intro-strip { grid-template-columns: 1fr; }
+    .ingredients-grid, .process-steps, .safety-grid { grid-template-columns: 1fr; }
+    #benefits { grid-template-columns: 1fr; }
+    .benefits-visual { min-height: 300px; }
+    section { padding: 5rem 6vw; }
+    .process-steps::after { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Velura</div>
+  <ul class="nav-links">
+    <li><a href="#ingredients">Ingredients</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#benefits">Benefits</a></li>
+    <li><a href="#safety">Safety</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#order" style="color:var(--rose);font-weight:500;">Order Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Chemical Prototype · B.Tech Second Year</div>
+    <h1 class="hero-title">
+      Soft. Smooth.<br><em>Simply Radiant</em><br>Hair.
+    </h1>
+    <p class="hero-desc">
+      A naturally formulated hair conditioner crafted to restore moisture, reduce frizz, and leave every strand silky smooth — straight from the lab to your routine.
+    </p>
+    <a href="#ingredients" class="btn-primary">Explore Formula →</a>
+  </div>
+  <div class="hero-right">
+    <div class="hero-circle"></div>
+    <div class="hero-product-visual">
+      <div class="bottle-wrap">
+        <svg width="220" height="340" viewBox="0 0 220 340" xmlns="http://www.w3.org/2000/svg">
+          <!-- Bottle body -->
+          <defs>
+            <linearGradient id="bottleGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#C97B63"/>
+              <stop offset="50%" stop-color="#E8A48E"/>
+              <stop offset="100%" stop-color="#C97B63"/>
+            </linearGradient>
+            <linearGradient id="capGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#3B2A25"/>
+              <stop offset="100%" stop-color="#2E2018"/>
+            </linearGradient>
+          </defs>
+          <!-- Cap -->
+          <rect x="78" y="40" width="64" height="30" rx="8" fill="url(#capGrad)"/>
+          <!-- Neck -->
+          <rect x="85" y="65" width="50" height="25" rx="4" fill="#5A3D33"/>
+          <!-- Body -->
+          <rect x="40" y="88" width="140" height="210" rx="22" fill="url(#bottleGrad)"/>
+          <!-- Label background -->
+          <rect x="52" y="120" width="116" height="140" rx="10" fill="rgba(251,248,245,0.92)"/>
+          <!-- Label text -->
+          <text x="110" y="150" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#3B2A25" font-weight="600">VELURA</text>
+          <text x="110" y="167" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="#9B8878" letter-spacing="3">HAIR CONDITIONER</text>
+          <line x1="68" y1="175" x2="152" y2="175" stroke="#E8CFC2" stroke-width="1"/>
+          <text x="110" y="193" text-anchor="middle" font-family="Georgia,serif" font-size="7.5" fill="#6B7B5E">Natural Formula</text>
+          <text x="110" y="208" text-anchor="middle" font-family="Georgia,serif" font-size="7.5" fill="#6B7B5E">Aloe · Rice · Coconut</text>
+          <!-- Shine -->
+          <rect x="55" y="95" width="18" height="190" rx="9" fill="rgba(255,255,255,0.12)"/>
+          <!-- Volume label -->
+          <text x="110" y="238" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#9B8878">200 ml</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTRO STRIP -->
+<div id="intro-strip">
+  <div class="strip-item">
+    <span class="strip-number">9</span>
+    <span class="strip-label">Natural Ingredients</span>
+  </div>
+  <div class="strip-item">
+    <span class="strip-number">6–12</span>
+    <span class="strip-label">Months Shelf Life</span>
+  </div>
+  <div class="strip-item">
+    <span class="strip-number">100%</span>
+    <span class="strip-label">Lab-Formulated Safety</span>
+  </div>
+</div>
+
+<!-- INGREDIENTS -->
+<section id="ingredients">
+  <div class="section-label reveal">What's Inside</div>
+  <h2 class="section-title reveal">Carefully chosen,<br>consciously crafted.</h2>
+  <p class="reveal" style="color:var(--muted);max-width:560px;line-height:1.85;font-size:0.92rem;margin-bottom:0.5rem;">
+    Every ingredient in Velura serves a purpose — from deep nourishment to a silky finish. Here's exactly what goes into each bottle.
+  </p>
+  <div class="ingredients-grid">
+    <div class="ingredient-card reveal">
+      <div class="ing-icon">💧</div>
+      <div class="ing-name">Distilled Water</div>
+      <div class="ing-desc">Forms the essential base of the emulsion, ensuring a consistent, lightweight texture.</div>
+    </div>
+    <div class="ingredient-card reveal">
+      <div class="ing-icon">🌿</div>
+      <div class="ing-name">Cetyl Alcohol</div>
+      <div class="ing-desc">A fatty alcohol that gives the conditioner its creamy thickness and smooth feel without greasiness.</div>
+    </div>
+    <div class="ingredient-card reveal">
+      <div class="ing-icon">🥥</div>
+      <div class="ing-name">Coconut / Almond Oil</div>
+      <div class="ing-desc">Deeply nourishes and softens every strand, adding natural lustre and reducing breakage.</div>
+    </div>
+    <div class="ingredient-card reveal">
+      <div class="ing-icon">🌾</div>
+      <div class="ing-name">Rice Flour</div>
+      <div class="ing-desc">Provides a gentle smooth feel and helps add volume and body to the hair.</div>
+    </div>
+    <div class="ingredient-card reveal">
+      <div class="ing-icon">🪴</div>
+      <div class="ing-name">Aloe Vera Gel</div>
+      <div class="ing-desc">A superstar hydrator that soothes the scalp and seals moisture into each strand.</div>
+    </div>
+    <div class="ingredient-card reveal">
+      <div class="ing-icon">🍯</div>
+      <div class="ing-name">Glycerin</div>
+      <div class="ing-desc">A humectant that draws moisture from the air into the hair shaft, keeping it hydrated.</div>
+    </div>
+    <div class="ingredient-card reveal">
+      <div class="ing-icon">🥛</div>
+      <div class="ing-name">Milk Protein</div>
+      <div class="ing-desc">Strengthens hair from within, filling keratin gaps and reducing frizz and flyaways.</div>
+    </div>
+    <div class="ingredient-card reveal">
+      <div class="ing-icon">🍋</div>
+      <div class="ing-name">Citric Acid Solution</div>
+      <div class="ing-desc">Precisely adjusts the pH of the formula to ensure scalp-safe, hair-friendly balance.</div>
+    </div>
+    <div class="ingredient-card reveal">
+      <div class="ing-icon">🌹</div>
+      <div class="ing-name">Rose Water</div>
+      <div class="ing-desc">Imparts a delicate, fresh floral fragrance that lingers beautifully after every wash.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="section-label reveal" style="color:var(--blush)">How It's Made</div>
+  <h2 class="section-title reveal">From raw ingredients<br>to a perfect emulsion.</h2>
+  <div class="process-steps">
+    <div class="step reveal">
+      <div class="step-num">1</div>
+      <div class="step-title">Heat Water Phase</div>
+      <div class="step-desc">Distilled water, aloe vera gel, rose water, and glycerin are gently heated to about 70–75°C.</div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">2</div>
+      <div class="step-title">Prepare Oil Phase</div>
+      <div class="step-desc">Cetyl alcohol and oils are melted together separately until fully liquefied at the same temperature.</div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">3</div>
+      <div class="step-title">Emulsification</div>
+      <div class="step-desc">Both phases are slowly combined with continuous, fast stirring to form a uniform creamy emulsion.</div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">4</div>
+      <div class="step-title">Cool & Finish</div>
+      <div class="step-desc">The mixture cools to room temperature, then milk protein, rice flour, and pH adjustment are added.</div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section id="benefits" style="padding:0">
+  <div class="benefits-visual">
+    <div class="bv-circle" style="width:400px;height:400px;top:50%;left:50%;transform:translate(-50%,-50%)"></div>
+    <div class="bv-circle" style="width:260px;height:260px;top:50%;left:50%;transform:translate(-50%,-50%)"></div>
+    <svg width="200" height="300" viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="hairGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#3B2A25"/>
+          <stop offset="100%" stop-color="#6B7B5E"/>
+        </linearGradient>
+      </defs>
+      <!-- Stylized hair strands -->
+      <path d="M100 20 Q 80 80 90 150 Q 95 200 85 280" stroke="url(#hairGrad)" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <path d="M100 20 Q 110 90 105 160 Q 103 210 100 280" stroke="#C97B63" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M100 20 Q 125 75 120 145 Q 115 200 118 280" stroke="url(#hairGrad)" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <path d="M100 20 Q 140 85 138 155 Q 132 205 135 280" stroke="#9B8878" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M100 20 Q 65 88 68 158 Q 70 210 65 280" stroke="#9B8878" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <!-- Sparkles -->
+      <circle cx="92" cy="120" r="4" fill="#C97B63" opacity="0.8"/>
+      <circle cx="118" cy="90" r="3" fill="#6B7B5E" opacity="0.7"/>
+      <circle cx="75" cy="160" r="3.5" fill="#C97B63" opacity="0.6"/>
+      <circle cx="130" cy="190" r="4" fill="#3B2A25" opacity="0.5"/>
+    </svg>
+  </div>
+  <div class="benefits-content">
+    <div class="section-label reveal">Why Velura</div>
+    <h2 class="section-title reveal">Formulated for<br>real results.</h2>
+    <div class="benefit-list">
+      <div class="benefit-item reveal">
+        <div class="benefit-icon">✨</div>
+        <div>
+          <div class="benefit-title">Intense Hydration</div>
+          <div class="benefit-desc">Aloe vera and glycerin lock in moisture, leaving hair feeling soft and replenished after every use.</div>
+        </div>
+      </div>
+      <div class="benefit-item reveal">
+        <div class="benefit-icon">🌊</div>
+        <div>
+          <div class="benefit-title">Frizz Control</div>
+          <div class="benefit-desc">Cetyl alcohol and milk protein coat the hair shaft, drastically reducing static and flyaways.</div>
+        </div>
+      </div>
+      <div class="benefit-item reveal">
+        <div class="benefit-icon">💪</div>
+        <div>
+          <div class="benefit-title">Strengthened Strands</div>
+          <div class="benefit-desc">Protein-rich formula repairs micro-damage and reduces breakage from daily styling and heat.</div>
+        </div>
+      </div>
+      <div class="benefit-item reveal">
+        <div class="benefit-icon">🌿</div>
+        <div>
+          <div class="benefit-title">pH Balanced</div>
+          <div class="benefit-desc">Citric acid keeps the formula at the ideal pH for scalp health and cuticle protection.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SAFETY -->
+<section id="safety">
+  <div class="section-label reveal">Safety First</div>
+  <h2 class="section-title reveal">Handled with care,<br>made with precision.</h2>
+  <div class="safety-grid">
+    <div class="safety-card reveal">
+      <div class="safety-icon">🥽</div>
+      <div class="safety-title">Protective Gear</div>
+      <div class="safety-text">Gloves and safety goggles are worn throughout the preparation process to prevent skin and eye exposure.</div>
+    </div>
+    <div class="safety-card reveal">
+      <div class="safety-icon">🔥</div>
+      <div class="safety-title">Heat Caution</div>
+      <div class="safety-text">Careful temperature control is maintained while heating water and oil phases to avoid burns and degradation.</div>
+    </div>
+    <div class="safety-card reveal">
+      <div class="safety-icon">⚖️</div>
+      <div class="safety-title">Precise Measurement</div>
+      <div class="safety-text">All chemicals are weighed and measured accurately to ensure a stable, consistent formula every batch.</div>
+    </div>
+  </div>
+</section>
+
+<!-- STORAGE -->
+<section id="storage">
+  <div class="section-label reveal">Storage & Shelf Life</div>
+  <h2 class="section-title reveal">Keeping Velura<br>at its best.</h2>
+  <div class="storage-cards">
+    <div class="storage-card reveal">
+      <div class="sc-icon">❄️</div>
+      <div class="sc-label">Cool & Dry Place</div>
+      <div class="sc-text">Store away from direct sunlight and heat to preserve ingredient efficacy.</div>
+    </div>
+    <div class="storage-card reveal">
+      <div class="sc-icon">🔒</div>
+      <div class="sc-label">Sealed Tightly</div>
+      <div class="sc-text">Keep the lid firmly closed after each use to prevent contamination.</div>
+    </div>
+    <div class="storage-card reveal">
+      <div class="sc-icon">👃</div>
+      <div class="sc-label">Check Before Use</div>
+      <div class="sc-text">Discard if there is any change in smell, color, or texture.</div>
+    </div>
+  </div>
+  <div style="margin-top:4rem;display:flex;justify-content:center;">
+    <div class="shelf-life-badge reveal">
+      <span class="slf-num">6–12</span>
+      <span class="slf-label">Months Shelf Life</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONCLUSION -->
+<section id="conclusion">
+  <div class="section-label reveal" style="color:var(--blush)">Conclusion</div>
+  <h2 class="section-title reveal">A new standard<br>in natural care.</h2>
+  <p class="reveal">
+    Velura demonstrated excellent texture, conditioning performance, and stability throughout testing. This project deepened our understanding of emulsion science, cosmetic formulation, and the practical application of chemical engineering principles — turning raw materials into a product that genuinely works.
+  </p>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="section-label reveal">The Team</div>
+  <h2 class="section-title reveal">Created by</h2>
+  <p class="reveal" style="color:var(--muted);font-size:0.85rem;">Under the guidance of <strong>Dr. Shraddha Shinde</strong>, School of Chemical Engineering</p>
+  <div class="team-grid">
+    <div class="team-card reveal">
+      <div class="team-avatar">VK</div>
+      <div class="team-name">Vedika Kale</div>
+      <div class="team-id">202401040364</div>
+    </div>
+    <div class="team-card reveal">
+      <div class="team-avatar">SM</div>
+      <div class="team-name">Samiksha Murkute</div>
+      <div class="team-id">202401070099</div>
+    </div>
+    <div class="team-card reveal">
+      <div class="team-avatar">RJ</div>
+      <div class="team-name">Rachana Jambhale</div>
+      <div class="team-id">202401040372</div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER -->
+<section id="order">
+  <div class="section-label reveal">Place Your Order</div>
+  <h2 class="section-title reveal">Get Velura<br>Delivered to You.</h2>
+  <div class="order-wrap">
+
+    <!-- Product card -->
+    <div class="order-product reveal">
+      <div class="order-bottle">
+        <svg width="160" height="250" viewBox="0 0 220 340" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bottleGrad2" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#C97B63"/>
+              <stop offset="50%" stop-color="#E8A48E"/>
+              <stop offset="100%" stop-color="#C97B63"/>
+            </linearGradient>
+          </defs>
+          <rect x="78" y="40" width="64" height="30" rx="8" fill="#2E2018"/>
+          <rect x="85" y="65" width="50" height="25" rx="4" fill="#5A3D33"/>
+          <rect x="40" y="88" width="140" height="210" rx="22" fill="url(#bottleGrad2)"/>
+          <rect x="52" y="120" width="116" height="140" rx="10" fill="rgba(251,248,245,0.92)"/>
+          <text x="110" y="150" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#3B2A25" font-weight="600">VELURA</text>
+          <text x="110" y="167" text-anchor="middle" font-family="Georgia,serif" font-size="8" fill="#9B8878" letter-spacing="3">HAIR CONDITIONER</text>
+          <line x1="68" y1="175" x2="152" y2="175" stroke="#E8CFC2" stroke-width="1"/>
+          <text x="110" y="193" text-anchor="middle" font-family="Georgia,serif" font-size="7.5" fill="#6B7B5E">Natural Formula</text>
+          <text x="110" y="208" text-anchor="middle" font-family="Georgia,serif" font-size="7.5" fill="#6B7B5E">Aloe · Rice · Coconut</text>
+          <rect x="55" y="95" width="18" height="190" rx="9" fill="rgba(255,255,255,0.12)"/>
+          <text x="110" y="238" text-anchor="middle" font-family="Georgia,serif" font-size="9" fill="#9B8878">200 ml</text>
+        </svg>
+      </div>
+      <div class="order-product-name">Velura Hair Conditioner</div>
+      <div class="order-product-sub">Natural Formula · 200 ml</div>
+      <div class="order-price">₹299 <span>/ bottle</span></div>
+      <div class="order-tags">
+        <span class="order-tag">🌿 Aloe Vera</span>
+        <span class="order-tag">🥥 Coconut Oil</span>
+        <span class="order-tag">🥛 Milk Protein</span>
+        <span class="order-tag">🌹 Rose Water</span>
+      </div>
+    </div>
+
+    <!-- Order form -->
+    <div>
+      <div class="order-form reveal" id="orderForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="Vedika" id="fname">
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Kale" id="lname">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="you@example.com" id="email">
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="+91 98765 43210" id="phone">
+        </div>
+        <div class="form-group">
+          <label>Delivery Address</label>
+          <textarea placeholder="Flat no., Building, Street, City, PIN code" id="address"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Quantity</label>
+          <div class="qty-row">
+            <button class="qty-btn" onclick="changeQty(-1)">−</button>
+            <div class="qty-display" id="qtyDisplay">1</div>
+            <button class="qty-btn" onclick="changeQty(1)">+</button>
+            <span style="font-size:0.8rem;color:var(--muted);margin-left:0.5rem;">bottles</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Delivery Option</label>
+          <select id="delivery">
+            <option value="standard">Standard Delivery (5–7 days) — Free</option>
+            <option value="express">Express Delivery (2–3 days) — ₹49</option>
+            <option value="overnight">Overnight Delivery — ₹99</option>
+          </select>
+        </div>
+        <div class="order-total">
+          <span class="total-label">Order Total</span>
+          <span class="total-amount" id="totalAmount">₹299</span>
+        </div>
+        <button class="btn-order" onclick="placeOrder()">Place Order →</button>
+      </div>
+
+      <!-- Success state -->
+      <div class="order-success" id="orderSuccess">
+        <div class="success-icon">✓</div>
+        <div class="success-title">Order Placed!</div>
+        <p class="success-text">Thank you for ordering Velura! You'll receive a confirmation on your email shortly. Your hair will thank you. 🌿</p>
+        <button class="btn-back" onclick="resetOrder()">Place Another Order</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Velura</div>
+  <div class="footer-guide">
+    <strong>References:</strong> Barel et al., Harry's Cosmeticology, Poucher, Sharma — CosmeticsInfo.org · FDA Cosmetics Guidelines
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  const PRICE = 299;
+  const DELIVERY_FEES = { standard: 0, express: 49, overnight: 99 };
+  let qty = 1;
+
+  function changeQty(delta) {
+    qty = Math.max(1, qty + delta);
+    document.getElementById('qtyDisplay').textContent = qty;
+    updateTotal();
+  }
+
+  function updateTotal() {
+    const deliveryKey = document.getElementById('delivery').value;
+    const fee = DELIVERY_FEES[deliveryKey];
+    const total = PRICE * qty + fee;
+    document.getElementById('totalAmount').textContent = '₹' + total.toLocaleString('en-IN');
+  }
+
+  document.getElementById('delivery').addEventListener('change', updateTotal);
+
+  function placeOrder() {
+    const fname = document.getElementById('fname').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const address = document.getElementById('address').value.trim();
+
+    if (!fname || !email || !address) {
+      alert('Please fill in your name, email, and delivery address.');
+      return;
+    }
+
+    document.getElementById('orderForm').style.display = 'none';
+    const success = document.getElementById('orderSuccess');
+    success.style.display = 'flex';
+    success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function resetOrder() {
+    document.getElementById('orderForm').style.display = 'flex';
+    document.getElementById('orderSuccess').style.display = 'none';
+    document.getElementById('fname').value = '';
+    document.getElementById('lname').value = '';
+    document.getElementById('email').value = '';
+    document.getElementById('phone').value = '';
+    document.getElementById('address').value = '';
+    qty = 1;
+    document.getElementById('qtyDisplay').textContent = '1';
+    updateTotal();
+  }
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
